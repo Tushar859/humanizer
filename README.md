@@ -1,15 +1,32 @@
 # Humanizer
 
-An agent skill that rewrites AI-sounding English prose so it reads like you wrote it.
+A fork of [Siqi Chen's Humanizer](https://github.com/blader/humanizer) based on version 5.0.2. It edits English prose while keeping the writer's facts, voice and degree of certainty.
 
-[![Sponsored by cfo.ai. Meet Ari, your AI finance team. Try it free.](assets/cfo-ai.svg)](https://cfo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=humanizer)
+## What this fork adds
 
-[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
+For a standard edit, the skill checks whether a lighter revision would preserve more of the writer's voice. It also checks for invented anecdotes and changes in meaning, such as turning a possible outcome into a prediction.
 
-![Before: We're excited to announce Undo Send. It's not just a 10-second delay — it's a smarter way to catch typos or missing attachments. Send with confidence. After: We added Undo Send. You have 10 seconds after hitting send to pull an email back if you spot a typo or forget an attachment.](assets/undo-send.svg)
+For advice, you can ask the skill to address one reader directly. It keeps the preferred plan separate from the fallback.
+
+**Example request**
+
+```text
+Use $humanizer to give direct advice to one reader. Keep both deadlines.
+
+The team plans to circulate the draft on Tuesday. If the figures are late,
+circulation may be deferred until Wednesday. Comments are due Friday either way.
+```
+
+**Example edit**
+
+> I'd send the draft on Tuesday if the figures are ready. If they're late, you can wait until Wednesday. Comments are still due Friday.
+
+This is a writing aid. Detector scores vary across drafts and cannot establish authorship.
+
+## Quick install
 
 ```bash
-npx skills add blader/humanizer
+npx skills add Tushar859/humanizer
 ```
 
 [Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [Claude Desktop](#claudeai-and-claude-desktop) · [More ways to install](#installation)
@@ -44,6 +61,10 @@ When a draft already works, Humanizer leaves it alone:
 > I liked the prototype, though the onboarding still feels a little clunky.
 
 Humanizer checks [26 writing patterns](#the-26-patterns) drawn from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and edits to real drafts.
+
+For generic drafts, Humanizer compares a light edit with a rewrite built around the most useful detail in the example. It cuts invented conversational flourishes, keeps options open and preserves the writer's perspective and dialect.
+
+For a change of voice, ask for direct advice to one reader. Humanizer can frame a suggestion as a recommendation while keeping the original plan and its alternatives distinct.
 
 ## Match your voice
 
@@ -91,36 +112,36 @@ Humanizer can add specific facts that weren't in your draft, so check new detail
 ### Claude Code
 
 ```text
-/plugin marketplace add blader/humanizer
+/plugin marketplace add Tushar859/humanizer
 /plugin install humanizer@humanizer
 ```
 
-The plugin requires Claude Code 2.1.142 or newer. On older versions, run `npx skills add blader/humanizer --global --agent claude-code`.
+The plugin requires Claude Code 2.1.142 or newer. On older versions, run `npx skills add Tushar859/humanizer --global --agent claude-code`.
 
 ### Codex
 
 ```bash
-npx skills add blader/humanizer --global --agent codex
+npx skills add Tushar859/humanizer --global --agent codex
 ```
 
 Or install it through the Codex plugin marketplace instead of the standalone skill:
 
 ```bash
-codex plugin marketplace add blader/humanizer
+codex plugin marketplace add Tushar859/humanizer
 codex plugin add humanizer@humanizer
 ```
 
 ### Cursor
 
 ```bash
-npx skills add blader/humanizer --global --agent cursor
+npx skills add Tushar859/humanizer --global --agent cursor
 ```
 
 ### GitHub CLI
 
 ```bash
-gh skill preview blader/humanizer humanizer
-gh skill install blader/humanizer humanizer
+gh skill preview Tushar859/humanizer humanizer
+gh skill install Tushar859/humanizer humanizer
 ```
 
 GitHub CLI uses the latest release by default. Add `--scope user` to install across projects.
@@ -128,19 +149,19 @@ GitHub CLI uses the latest release by default. Add `--scope user` to install acr
 ### pi
 
 ```bash
-pi install git:github.com/blader/humanizer
+pi install git:github.com/Tushar859/humanizer
 ```
 
 Add `-l` for the current project. Run `pi update --extensions` for updates.
 
 ### Claude.ai and Claude Desktop
 
-[Download the ZIP](https://github.com/blader/humanizer/archive/refs/heads/main.zip) or choose **Code → Download ZIP**. Upload it as a skill in Settings.
+[Download the ZIP](https://github.com/Tushar859/humanizer/archive/refs/heads/main.zip) or choose **Code → Download ZIP**. Upload it as a skill in Settings.
 
 ### Other agents
 
 ```bash
-npx skills add blader/humanizer --global --agent '*'
+npx skills add Tushar859/humanizer --global --agent '*'
 ```
 
 This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Omit `--global` to install in the current project. You can also copy [SKILL.md](SKILL.md) into your agent's skill folder.

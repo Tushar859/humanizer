@@ -1,5 +1,7 @@
 # Changelog
 
+This fork adds an optional direct advice style and checks for changes in perspective, certainty and conditional plans. The version history below belongs to the upstream project.
+
 ## 5.0.2
 
 - Replaced the hero Undo Send Before/After example in `assets/undo-send.svg` and `README.md` with a more recognizable AI draft and a plain rewrite that works directly with `Humanize this:` (#393).
